@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Cadastro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form (submit)="cadastrar()">
+
+    <ion-item>
+      <ion-label position="floating">Nome</ion-label>
+      <ion-input [(ngModel)]="nome" name="nome"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input [(ngModel)]="email" name="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Telefone</ion-label>
+      <ion-input [(ngModel)]="telefone" name="telefone"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Senha</ion-label>
+      <ion-input type="password" [(ngModel)]="senha" name="senha"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" style="margin-top: 20px;">
+      Cadastrar
+    </ion-button>
+
+  </form>
+
+  <ion-button 
+    expand="block" 
+    fill="clear" 
+    routerLink="/login"
+    style="margin-top: 10px;"
+  >
+    Já tenho conta
+  </ion-button>
+
+</ion-content>

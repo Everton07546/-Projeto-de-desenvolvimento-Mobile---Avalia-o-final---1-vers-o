@@ -1,0 +1,135 @@
+# Manual Básico do Sistema
+
+## Objetivo do Sistema
+
+O sistema foi desenvolvido para realizar o gerenciamento de agendamentos de 
+uma barbearia, permitindo que usuários possam criar conta, autenticar-se e gerenciar horários.
+
+---
+
+# Funcionalidades Implementadas
+
+## Cadastro de Usuário
+
+O usuário pode criar uma conta informando:
+
+* Nome
+* Email
+* Telefone
+* Senha
+
+---
+
+## Login
+
+O sistema realiza autenticação utilizando:
+
+* JWT Token
+* Verificação criptografada de senha
+
+---
+
+## Perfil do Usuário
+
+O usuário pode:
+
+* Visualizar dados
+* Editar nome
+* Editar telefone
+* Atualizar informações
+
+---
+
+## Agendamentos
+
+O usuário consegue:
+
+* Criar agendamentos
+* Editar agendamentos
+* Excluir agendamentos
+* Visualizar lista de horários
+
+---
+
+# Páginas Desenvolvidas
+
+## Frontend
+
+### Login
+
+Tela responsável pela autenticação do usuário.
+
+### Cadastro
+
+Tela para criação de novas contas.
+
+### Agendamento
+
+Tela para criação de novos horários.
+
+### Meus Agendamentos
+
+Tela para visualização, edição e exclusão dos horários.
+
+### Perfil
+
+Tela de edição das informações do usuário.
+
+---
+
+# Fluxo Básico de Utilização
+
+1. Usuário realiza cadastro
+2. Usuário faz login
+3. Token JWT é armazenado no LocalStorage
+4. Usuário acessa tela de agendamentos
+5. Usuário cria novos horários
+6. Usuário pode editar ou excluir agendamentos
+7. Usuário pode atualizar perfil
+
+---
+
+# Testes Realizados
+
+## Backend
+
+* Teste de conexão MongoDB
+* Teste de autenticação JWT
+* Teste de rotas protegidas
+* Teste CRUD de agendamentos
+* Teste de criptografia de senha
+
+---
+
+## Frontend
+
+* Teste de navegação entre páginas
+* Teste de login e cadastro
+* Teste de persistência do token
+* Teste de atualização de perfil
+* Teste de criação e remoção de agendamentos
+
+---
+
+# Validações Implementadas
+
+* Campos obrigatórios
+* Validação de token
+* Verificação de senha incorreta
+* Verificação de usuário autenticado
+* Tratamento de erros HTTP
+
+---
+
+# Evidências e Observações
+
+* O sistema utiliza MongoDB Atlas para persistência dos dados.
+* A autenticação é baseada em JWT.
+* As senhas são armazenadas criptografadas.
+* O sistema foi desenvolvido utilizando arquitetura separada entre frontend e backend.
+
+---
+
+# Considerações Finais
+
+O projeto foi desenvolvido com foco em organização de código, autenticação segura e operações CRUD completas utilizando Ionic, Angular, Node.js e MongoDB.

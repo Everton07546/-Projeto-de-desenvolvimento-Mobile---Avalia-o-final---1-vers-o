@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/meus-agendamentos"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Novo Agendamento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="criarAgendamento()">
+    <!-- SERVIÇO -->
+    <ion-item>
+      <ion-label position="stacked">O que vamos fazer hoje?</ion-label>
+      <ion-select [(ngModel)]="servico" name="servico" placeholder="Escolha um serviço">
+        <ion-select-option value="Barba">Barba</ion-select-option>
+        <ion-select-option value="Cabelo">Cabelo</ion-select-option>
+        <ion-select-option value="Sobrancelha">Sobrancelha</ion-select-option>
+        <ion-select-option value="Combo">Barba + Cabelo + Sobrancelha</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- CALENDÁRIO -->
+    <ion-item>
+      <ion-label>Data</ion-label>
+      <ion-datetime-button datetime="calendario"></ion-datetime-button>
+    </ion-item>
+
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="calendario" presentation="date" locale="pt-BR" [(ngModel)]="data" name="data" showDefaultButtons="true"></ion-datetime>
+      </ng-template>
+    </ion-modal>
+
+    <!-- HORÁRIO -->
+    <ion-item>
+      <ion-label position="stacked">Horário disponível</ion-label>
+      <ion-select [(ngModel)]="horario" name="horario" placeholder="Escolha o horário">
+        <ion-select-option *ngFor="let h of horarios" [value]="h">{{ h }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" color="success" class="ion-margin-top">
+      Confirmar Agendamento
+    </ion-button>
+  </form>
+</ion-content>

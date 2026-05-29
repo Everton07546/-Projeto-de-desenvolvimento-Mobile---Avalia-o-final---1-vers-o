@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-button routerLink="/perfil">
+        <ion-icon slot="icon-only" name="person-circle"></ion-icon>
+        Perfil
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title class="ion-text-center">Meus Agendamentos</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" color="danger">
+        Sair
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="agendamentos.length > 0; else listaVazia">
+    <ion-card *ngFor="let ag of agendamentos">
+      <ion-card-content>
+        <!-- MODO VISUALIZAÇÃO -->
+        <div *ngIf="!ag.editando">
+          <h2>✂️ {{ ag.servico }}</h2>
+          <p>📅 {{ ag.data | date:'dd/MM/yyyy' }}</p>
+          <p>🕒 {{ ag.horario }}</p>
+          <p>Status: <ion-badge color="primary">{{ ag.status }}</ion-badge></p>
+        </div>
+
+        <!-- MODO EDIÇÃO -->
+        <div *ngIf="ag.editando">
+          <ion-item>
+            <ion-label position="stacked">Mudar Corte/Serviço</ion-label>
+            <ion-select [(ngModel)]="ag.servico">
+              <ion-select-option value="Barba">Barba</ion-select-option>
+              <ion-select-option value="Cabelo">Cabelo</ion-select-option>
+              <ion-select-option value="Sobrancelha">Sobrancelha</ion-select-option>
+              <ion-select-option value="Combo">Combo Completo</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Mudar Horário</ion-label>
+            <ion-input type="time" [(ngModel)]="ag.horario"></ion-input>
+          </ion-item>
+        </div>
+
+        <!-- AÇÕES -->
+        <div class="ion-margin-top">
+          <ion-button *ngIf="!ag.editando" fill="outline" size="small" (click)="ag.editando = true">
+            Editar
+          </ion-button>
+          
+          <ion-button *ngIf="ag.editando" color="success" size="small" (click)="salvarEdicao(ag)">
+            Salvar
+          </ion-button>
+
+          <ion-button color="danger" size="small" (click)="excluirAgendamento(ag.id)">
+  Excluir
+</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <ng-template #listaVazia>
+    <div class="ion-text-center ion-padding">
+      <p>Você ainda não possui agendamentos.</p>
+      <ion-button routerLink="/agendamento" fill="clear">Agendar Agora</ion-button>
+    </div>
+  </ng-template>
+</ion-content>
