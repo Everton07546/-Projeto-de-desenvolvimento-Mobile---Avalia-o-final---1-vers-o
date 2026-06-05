@@ -1,0 +1,93 @@
+// Mantém o fundo padrão limpo
+.main-content {
+  --background: #f9f9f9; 
+}
+
+// Container centralizado para alinhar os elementos igualmente
+.register-container {
+  max-width: 400px;
+  margin: 1.5rem auto 0 auto;
+  padding: 10px;
+}
+
+// Estilo dos textos do topo
+.welcome-header {
+  margin-bottom: 2rem;
+  
+  h2 {
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: #666;
+    font-size: 0.9rem;
+  }
+}
+
+// Caixas de input modernas (Estilo Card Arredondado)
+.custom-input-item {
+  --background: #ffffff;
+  --color: #111111;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e0e0e0;
+  
+  &.item-has-focus {
+    border-color: var(--ion-color-primary, #3880ff);
+  }
+}
+
+// Botão Principal (Cadastrar)
+.btn-primary {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb, 56, 128, 255), 0.3);
+  height: 48px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+
+// Botão Secundário (Já tenho conta)
+// Mudamos para 'outline' para manter a mesma hierarquia elegante do login
+.btn-secondary {
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+// Divisor visual idêntico ao da outra tela
+.divider {
+  margin: 1.5rem 0;
+  position: relative;
+  
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e0e0e0;
+    z-index: 1;
+  }
+  
+  span {
+    background: #f9f9f9;
+    padding: 0 10px;
+    color: #999;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// Classe utilitária para negrito
+.fw-bold {
+  font-weight: 700;
+}

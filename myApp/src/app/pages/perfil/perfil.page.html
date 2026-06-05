@@ -1,65 +1,100 @@
-<ion-header>
-  <ion-toolbar color="dark">
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="light">
     <ion-buttons slot="start">
-      <ion-button (click)="voltar()">
-        <ion-icon slot="start" name="arrow-back"></ion-icon>
-        Voltar
+      <ion-button (click)="voltar()" class="btn-back">
+        <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+        
       </ion-button>
     </ion-buttons>
-    <ion-title slot="start" class="ion-text-center" > Meu Perfil </ion-title>
+    <ion-title class="fw-bold;">Meu Perfil</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <!-- FOTO DE PERFIL CENTRALIZADA -->
-  <div class="profile-container ion-text-center ion-margin-bottom">
-    <div class="avatar-wrapper">
-      <img [src]="user?.foto || 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'" class="profile-pic">
-      <ion-fab-button size="small" color="primary" *ngIf="editando" class="edit-photo-btn">
-        <ion-icon name="camera"></ion-icon>
-      </ion-fab-button>
+<ion-content class="ion-padding main-content">
+
+  <!-- Container Centralizado para consistência -->
+  <div class="profile-page-container">
+
+    <!-- FOTO DE PERFIL CENTRALIZADA E APRESENTAÇÃO -->
+    <div class="profile-header ion-text-center">
+      <div class="avatar-wrapper">
+        <img [src]="user?.foto || 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'" class="profile-pic">
+        
+        <!-- Botão Flutuante de Câmera Ajustado -->
+        <ion-fab-button size="small" color="dark" *ngIf="editando" class="edit-photo-btn">
+          <ion-icon name="camera-outline"></ion-icon>
+        </ion-fab-button>
+      </div>
+      
+      <!-- Informações rápidas em modo de visualização -->
+      <h2 *ngIf="!editando" class="user-name">{{ user?.nome }}</h2>
+      <p *ngIf="!editando" class="user-email">{{ user?.email }}</p>
     </div>
-    <h2 *ngIf="!editando">{{ user?.nome }}</h2>
-    <p *ngIf="!editando" color="medium">{{ user?.email }}</p>
+
+    <!-- SEÇÃO DOS CAMPOS DE DADOS -->
+    <form class="profile-form">
+      
+      <!-- Campo exclusivo para URL da foto (Modo Edição) -->
+      <div *ngIf="editando">
+        <div class="input-group-label">URL da Foto de Perfil</div>
+        <ion-item lines="none" class="custom-input-item editing-active">
+          <ion-input [(ngModel)]="user.foto" name="foto" placeholder="Link da imagem na web"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Nome Completo -->
+      <div class="input-group-label">Nome Completo</div>
+      <ion-item lines="none" class="custom-input-item" [class.disabled-item]="!editando">
+        <ion-input [(ngModel)]="user.nome" name="nome" [disabled]="!editando"></ion-input>
+      </ion-item>
+
+      <!-- E-mail -->
+      <div class="input-group-label">E-mail</div>
+      <ion-item lines="none" class="custom-input-item" [class.disabled-item]="!editando">
+        <ion-input type="email" [(ngModel)]="user.email" name="email" [disabled]="!editando"></ion-input>
+      </ion-item>
+
+      
+      <div class="input-group-label">Telefone</div>
+      <ion-item lines="none" class="custom-input-item" [class.disabled-item]="!editando">
+        <ion-input type="tel" [(ngModel)]="user.telefone" name="telefone" [disabled]="!editando"></ion-input>
+      </ion-item>
+
+      
+      <div class="action-buttons-group ion-margin-top">
+        
+        
+        <ion-button 
+          expand="block" 
+          [color]="editando ? 'success' : 'primary'" 
+          (click)="atualizarPerfil()" 
+          class="btn-primary-profile">
+          <ion-icon slot="start" [name]="editando ? 'checkmark-circle-outline' : 'create-outline'"></ion-icon>
+          {{ editando ? 'Salvar Alterações' : 'Editar Dados' }}
+        </ion-button>
+
+        
+        <ion-button 
+          *ngIf="editando" 
+          expand="block" 
+          fill="outline" 
+          color="medium" 
+          (click)="editando = false"
+          class="btn-secondary-profile">
+          Cancelar
+        </ion-button>
+        
+      </div>
+    </form>
+
+    
+    <div class="logout-wrapper">
+      <ion-button expand="block" color="danger" fill="clear" (click)="logout()" class="btn-logout-clear">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        Sair da Conta
+      </ion-button>
+    </div>
+
   </div>
 
-  <ion-card>
-    <ion-card-content>
-      <!-- CAMPOS DE EDIÇÃO -->
-      <ion-list lines="none">
-        <ion-item *ngIf="editando">
-          <ion-label position="stacked">URL da Foto de Perfil</ion-label>
-          <ion-input [(ngModel)]="user.foto" placeholder="Link da imagem"></ion-input>
-        </ion-item>
-
-        <ion-item [disabled]="!editando">
-          <ion-label position="stacked">Nome Completo</ion-label>
-          <ion-input [(ngModel)]="user.nome"></ion-input>
-        </ion-item>
-
-        <ion-item [disabled]="!editando">
-          <ion-label position="stacked">E-mail</ion-label>
-          <ion-input type="email" [(ngModel)]="user.email"></ion-input>
-        </ion-item>
-
-        <ion-item [disabled]="!editando">
-          <ion-label position="stacked">Telefone</ion-label>
-          <ion-input type="tel" [(ngModel)]="user.telefone"></ion-input>
-        </ion-item>
-      </ion-list>
-
-      <ion-button expand="block" [color]="editando ? 'success' : 'primary'" (click)="atualizarPerfil()" class="ion-margin-top">
-        {{ editando ? 'Salvar Alterações' : 'Editar Dados' }}
-      </ion-button>
-
-      <ion-button *ngIf="editando" expand="block" fill="outline" color="medium" (click)="editando = false">
-        Cancelar
-      </ion-button>
-    </ion-card-content>
-  </ion-card>
-
-  <ion-button expand="block" color="danger" fill="clear" (click)="logout()" class="ion-margin-top">
-    <ion-icon slot="start" name="log-out-outline"></ion-icon>
-    Sair da Conta
-  </ion-button>
 </ion-content>

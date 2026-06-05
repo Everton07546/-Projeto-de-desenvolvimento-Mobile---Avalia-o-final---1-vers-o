@@ -1,47 +1,79 @@
-<ion-header>
+<ion-header [translucent]="true" class="ion-no-border">
   <ion-toolbar color="dark">
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/meus-agendamentos"></ion-back-button>
     </ion-buttons>
-    <ion-title class="ion-text-center">Novo Agendamento</ion-title>
+    <ion-title class="fw-bold">Novo Agendamento</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <form (ngSubmit)="criarAgendamento()">
-    <!-- SERVIÇO -->
-    <ion-item>
-      <ion-label position="stacked">O que vamos fazer hoje?</ion-label>
-      <ion-select [(ngModel)]="servico" name="servico" placeholder="Escolha um serviço">
-        <ion-select-option value="Barba">Barba</ion-select-option>
-        <ion-select-option value="Cabelo">Cabelo</ion-select-option>
-        <ion-select-option value="Sobrancelha">Sobrancelha</ion-select-option>
-        <ion-select-option value="Combo">Barba + Cabelo + Sobrancelha</ion-select-option>
-      </ion-select>
-    </ion-item>
+<ion-content class="ion-padding main-content">
 
-    <!-- CALENDÁRIO -->
-    <ion-item>
-      <ion-label>Data</ion-label>
-      <ion-datetime-button datetime="calendario"></ion-datetime-button>
-    </ion-item>
+  <!-- Container Centralizado -->
+  <div class="booking-container">
 
-    <ion-modal [keepContentsMounted]="true">
-      <ng-template>
-        <ion-datetime id="calendario" presentation="date" locale="pt-BR" [(ngModel)]="data" name="data" showDefaultButtons="true"></ion-datetime>
-      </ng-template>
-    </ion-modal>
+    <!-- Cabeçalho de instrução elegante -->
+    <div class="welcome-header ion-text-center">
+      <h2>Agende seu horário</h2>
+      <p>Escolha o serviço ideal e o melhor momento para você.</p>
+    </div>
 
-    <!-- HORÁRIO -->
-    <ion-item>
-      <ion-label position="stacked">Horário disponível</ion-label>
-      <ion-select [(ngModel)]="horario" name="horario" placeholder="Escolha o horário">
-        <ion-select-option *ngFor="let h of horarios" [value]="h">{{ h }}</ion-select-option>
-      </ion-select>
-    </ion-item>
+    <form (ngSubmit)="criarAgendamento()" class="booking-form">
+      
+      <!-- SERVIÇO -->
+      <div class="input-group-label">
+        <ion-icon name="scissors-outline"></ion-icon> O que vamos fazer hoje?
+      </div>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-select [(ngModel)]="servico" name="servico" placeholder="Escolha um serviço" interface="action-sheet">
+          <ion-select-option value="Barba">Barba</ion-select-option>
+          <ion-select-option value="Cabelo">Cabelo</ion-select-option>
+          <ion-select-option value="Sobrancelha">Sobrancelha</ion-select-option>
+          <ion-select-option value="Combo"> Combo: Barba + Cabelo + Sobrancelha</ion-select-option>
+        </ion-select>
+      </ion-item>
 
-    <ion-button expand="block" type="submit" color="success" class="ion-margin-top">
-      Confirmar Agendamento
-    </ion-button>
-  </form>
+      <!-- CALENDÁRIO COM DATETIME BUTTON -->
+      <div class="input-group-label">
+        <ion-icon name="calendar-number-outline"></ion-icon> Data do atendimento
+      </div>
+      <ion-item lines="none" class="custom-input-item datetime-item">
+        <ion-label color="medium">Selecionar data:</ion-label>
+        <ion-datetime-button datetime="calendario"></ion-datetime-button>
+      </ion-item>
+
+      <!-- MODAL DO CALENDÁRIO -->
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime 
+            id="calendario" 
+            presentation="date" 
+            locale="pt-BR" 
+            [(ngModel)]="data" 
+            name="data" 
+            showDefaultButtons="true"
+            doneText="Confirmar"
+            cancelText="Cancelar">
+          </ion-datetime>
+        </ng-template>
+      </ion-modal>
+
+      <!-- HORÁRIO -->
+      <div class="input-group-label">
+        <ion-icon name="time-outline"></ion-icon> Horário disponível
+      </div>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-select [(ngModel)]="horario" name="horario" placeholder="Escolha o horário" interface="popover">
+          <ion-select-option *ngFor="let h of horarios" [value]="h">{{ h }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- BOTÃO DE CONFIRMAÇÃO -->
+      <ion-button expand="block" type="submit" color="success" class="btn-primary-booking ion-margin-top">
+        Confirmar Agendamento
+      </ion-button>
+    </form>
+
+  </div>
+
 </ion-content>

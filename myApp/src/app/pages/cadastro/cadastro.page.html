@@ -1,46 +1,63 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Cadastro</ion-title>
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="light">
+    <ion-title class="ion-text-center fw-bold">Cadastro</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content class="ion-padding main-content">
 
-  <form (submit)="cadastrar()">
+  <!-- Container Centralizado (Garante a consistência com o Login) -->
+  <div class="register-container">
 
-    <ion-item>
-      <ion-label position="floating">Nome</ion-label>
-      <ion-input [(ngModel)]="nome" name="nome"></ion-input>
-    </ion-item>
+    <!-- Mensagem de boas-vindas/instrução -->
+    <div class="welcome-header ion-text-center">
+      <h2>Crie sua conta</h2>
+      <p>Preencha os campos abaixo para começar.</p>
+    </div>
 
-    <ion-item>
-      <ion-label position="floating">Email</ion-label>
-      <ion-input [(ngModel)]="email" name="email"></ion-input>
-    </ion-item>
+    <form (submit)="cadastrar()" class="register-form">
 
-    <ion-item>
-      <ion-label position="floating">Telefone</ion-label>
-      <ion-input [(ngModel)]="telefone" name="telefone"></ion-input>
-    </ion-item>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-label position="floating">Nome</ion-label>
+        <ion-input [(ngModel)]="nome" name="nome" type="text" placeholder="Seu nome completo"></ion-input>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Senha</ion-label>
-      <ion-input type="password" [(ngModel)]="senha" name="senha"></ion-input>
-    </ion-item>
+      <ion-item lines="none" class="custom-input-item">
+        <ion-label position="floating">Email</ion-label>
+        <ion-input [(ngModel)]="email" name="email" type="email" placeholder="exemplo@email.com"></ion-input>
+      </ion-item>
 
-    <ion-button expand="block" type="submit" style="margin-top: 20px;">
-      Cadastrar
+      <ion-item lines="none" class="custom-input-item">
+        <ion-label position="floating">Telefone</ion-label>
+        <ion-input [(ngModel)]="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="custom-input-item">
+        <ion-label position="floating">Senha</ion-label>
+        <ion-input type="password" [(ngModel)]="senha" name="senha" placeholder="Crie uma senha forte"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" class="btn-primary ion-margin-top">
+        Cadastrar
+      </ion-button>
+
+    </form>
+
+    <!-- Divisor visual discreto -->
+    <div class="divider ion-text-center">
+      <span>ou</span>
+    </div>
+
+    <!-- BOTÃO PARA VOLTAR AO LOGIN -->
+    <ion-button 
+      expand="block" 
+      fill="outline" 
+      routerLink="/login"
+      class="btn-secondary"
+    >
+      Já tenho conta
     </ion-button>
 
-  </form>
-
-  <ion-button 
-    expand="block" 
-    fill="clear" 
-    routerLink="/login"
-    style="margin-top: 10px;"
-  >
-    Já tenho conta
-  </ion-button>
+  </div>
 
 </ion-content>

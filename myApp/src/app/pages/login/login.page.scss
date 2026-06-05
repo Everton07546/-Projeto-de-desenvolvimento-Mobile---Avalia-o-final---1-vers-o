@@ -1,0 +1,92 @@
+// Remove o fundo padrão para aplicar uma cor ou degradê suave se desejar
+.main-content {
+  --background: #f9f9f9; 
+}
+
+// Container que centraliza e limita o tamanho dos elementos (ótimo para mobile e web)
+.login-container {
+  max-width: 400px;
+  margin: 2rem auto 0 auto;
+  padding: 10px;
+}
+
+// Estilo dos textos de boas-vindas
+.welcome-header {
+  margin-bottom: 2.5rem;
+  
+  h2 {
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: #666;
+    font-size: 0.9rem;
+  }
+}
+
+// Estilização moderna para as caixas de input (estilo card flutuante)
+.custom-input-item {
+  --background: #ffffff;
+  --color: #111111;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e0e0e0;
+  
+  &.item-has-focus {
+    border-color: var(--ion-color-primary, #3880ff);
+  }
+}
+
+// Customização do Botão Principal (Entrar)
+.btn-primary {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb, 56, 128, 255), 0.3);
+  height: 48px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+
+// Customização do Botão Secundário (Criar Conta)
+.btn-secondary {
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+// Linha divisória discreta entre os botões
+.divider {
+  margin: 1.5rem 0;
+  position: relative;
+  
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e0e0e0;
+    z-index: 1;
+  }
+  
+  span {
+    background: #f9f9f9; // Deve ser a mesma cor do --background da página
+    padding: 0 10px;
+    color: #999;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// Classe utilitária para peso da fonte do título
+.fw-bold {
+  font-weight: 700;
+}

@@ -1,4 +1,99 @@
-ion-list{
-    background: transparent;
-    padding-top: 0;
+// Fundo padrão cinza claro para destacar os cards brancos
+.main-content {
+  --background: #f9f9f9; 
+}
+
+// Container centralizado
+.booking-container {
+  max-width: 400px;
+  margin: 1rem auto 0 auto;
+  padding: 10px;
+}
+
+// Texto explicativo do topo com animação sutil na leitura
+.welcome-header {
+  margin-bottom: 2rem;
+  
+  h2 {
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: #666;
+    font-size: 0.9rem;
+  }
+}
+
+// Rótulos externos com suporte a ícones alinhados
+.input-group-label {
+  display: flex;
+  align-items: center;
+  gap: 6px; // Espaço entre o ícone e o texto
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 0.6rem;
+  padding-left: 4px;
+
+  ion-icon {
+    font-size: 1.1rem;
+    color: var(--ion-color-dark);
+  }
+}
+
+// Estilo Card Arredondado dos inputs com transição suave ao focar
+.custom-input-item {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease-in-out;
+  
+  &.item-has-focus {
+    border-color: var(--ion-color-dark, #222);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  ion-select {
+    width: 100%;
+    padding: 14px 0;
+    --placeholder-color: #a0aec0;
+    --placeholder-opacity: 1;
+  }
+}
+
+// Ajuste perfeito para o botão interno de data do Ionic
+.datetime-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 54px;
+
+  ion-datetime-button {
+    --background: #f1f5f9;
+    --color: var(--ion-color-dark);
+    font-weight: 600;
+    border-radius: 8px;
+  }
+}
+
+// Botão Principal de Confirmação (Verde Atraente com sombra de presença)
+.btn-primary-booking {
+  --border-radius: 12px;
+  --box-shadow: 0 6px 16px rgba(var(--ion-color-success-rgb, 45, 211, 111), 0.35);
+  height: 52px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 2rem;
+  letter-spacing: 0.3px;
+}
+
+// Utilitário para o título
+.fw-bold {
+  font-weight: 700;
 }

@@ -1,29 +1,142 @@
-.profile-container {
-  padding: 20px 0;
+// Fundo padrão cinza claro consistente com o app
+.main-content {
+  --background: #f9f9f9; 
+}
+
+// Container centralizado
+.profile-page-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 10px 5px;
+}
+
+// Cabeçalho de apresentação da foto
+.profile-header {
+  margin: 1.5rem 0 2rem 0;
+}
+
+// Estrutura e máscara circular perfeita para o Avatar
+.avatar-wrapper {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1rem auto;
   
-  .avatar-wrapper {
-    position: relative;
-    display: inline-block;
-    
-    .profile-pic {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid var(--ion-color-primary);
-      background: #f0f0f0;
-    }
-
-    .edit-photo-btn {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      --border-radius: 50%;
-    }
+  .profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
 
-  h2 {
-    font-weight: bold;
-    margin-top: 10px;
+  // Ajuste do mini botão de câmera posicionado sobre a foto
+  .edit-photo-btn {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    margin: 0;
+    --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    --border-radius: 50%;
+    width: 36px;
+    height: 36px;
   }
+}
+
+// Estilo dos textos informativos do topo
+.user-name {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #111;
+  margin: 0 0 0.25rem 0;
+}
+
+.user-email {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+// Rótulos externos modernos acima de cada campo
+.input-group-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 0.4rem;
+  padding-left: 4px;
+}
+
+// Cards individuais para os Inputs (Padrão visual idêntico ao resto do app)
+.custom-input-item {
+  --background: #ffffff;
+  --color: #111111;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+
+  ion-input {
+    width: 100%;
+    padding: 12px 0;
+    font-weight: 500;
+    color: #111111;
+    --color: #111111;
+    opacity: 5;
+  }
+
+  // Estado visual do campo ativamente editável
+  &.editing-active {
+    border-color: var(--ion-color-primary, #3880ff);
+  }
+}
+
+// Estilo discreto e limpo para quando os campos estiverem desabilitados (apenas leitura)
+.disabled-item {
+  --background: #f1f5f9;
+  border-color: #e2e8f0;
+  box-shadow: none;
+  
+  ion-input {
+    color: #64748b;
+  }
+}
+
+// Grupo de botões principais
+.action-buttons-group {
+  margin-top: 2rem;
+}
+
+.btn-primary-profile {
+  --border-radius: 12px;
+  height: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn-secondary-profile {
+  --border-radius: 12px;
+  height: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+// Espaçamento e estilo do botão de logout na base da página
+.logout-wrapper {
+  margin-top: 2.5rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+.btn-logout-clear {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+// Utilitário global para peso da fonte do título
+.fw-bold {
+  font-weight: 700;
 }

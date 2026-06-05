@@ -1,0 +1,73 @@
+// Mantém o padrão de fundo consistente
+.main-content {
+  --background: #f9f9f9; 
+}
+
+// Container flexível que ocupa a tela toda de forma organizada
+.home-container {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 85vh; // Garante que os elementos se distribuam bem na tela do celular
+  padding: 2rem 10px;
+}
+
+// Estilização do Nome e Slogan
+.brand-section {
+  margin-top: 1rem;
+
+  .brand-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -1px;
+    margin-bottom: 0.25rem;
+    font-family: 'serif', sans-serif; 
+  }
+
+  .brand-subtitle {
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+}
+
+// Controle fino do tamanho da imagem
+.logo-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+
+  .home-logo {
+    max-width: 240px;
+    height: auto;
+    object-fit: contain;
+    animation: fadeIn 1.2s ease-in-out;
+  }
+}
+
+// Botão estilizado corrigido e com alta visibilidade
+.btn-primary-home {
+  --border-radius: 12px;
+  --box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); // Sombra ligeiramente mais forte para dar destaque
+  height: 54px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+}
+
+// Animação simples de surgimento para a imagem
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

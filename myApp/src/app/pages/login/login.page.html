@@ -1,34 +1,52 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title class="ion-text-center">Login</ion-title>
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="light">
+    <ion-title >Login</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <form (submit)="login()">
+<ion-content class="ion-padding main-content">
+  
+  <!-- Container Centralizado para organizar o Layout -->
+  <div class="login-container">
     
-    <ion-item>
-      <ion-label position="floating">Email</ion-label>
-      <ion-input [(ngModel)]="email" name="email"></ion-input>
-    </ion-item>
+    <!-- Opcional: Um cabeçalho interno de boas-vindas para dar um charme -->
+    <div class="welcome-header ion-text-center">
+      <h2>Bem-vindo de volta!</h2>
+      <p>Insira suas credenciais para acessar sua conta.</p>
+    </div>
 
-    <ion-item>
-      <ion-label position="floating">Senha</ion-label>
-      <ion-input type="password" [(ngModel)]="senha" name="senha"></ion-input>
-    </ion-item>
+    <form (submit)="login()" class="login-form">
+      
+      <ion-item lines="none" class="custom-input-item">
+        <ion-label position="floating">Email</ion-label>
+        <ion-input [(ngModel)]="email" name="email" type="email" placeholder="exemplo@email.com"></ion-input>
+      </ion-item>
 
-    <ion-button expand="block" type="submit">
-      Entrar
+      <ion-item lines="none" class="custom-input-item">
+        <ion-label position="floating">Senha</ion-label>
+        <ion-input type="password" [(ngModel)]="senha" name="senha" placeholder="••••••••"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" class="btn-primary ion-margin-top">
+        Entrar
+      </ion-button>
+
+    </form>
+
+    <!-- Divisor visual elegante -->
+    <div class="divider ion-text-center">
+      <span>ou</span>
+    </div>
+
+    <!-- BOTÃO DE CADASTRO -->
+    <ion-button 
+      expand="block" 
+      fill="outline" 
+      (click)="irParaCadastro()"
+      class="btn-secondary">
+      Criar conta
     </ion-button>
 
-  </form>
-
-  <!-- BOTÃO DE CADASTRO -->
-  <ion-button 
-    expand="block" 
-    fill="outline" 
-    (click)="irParaCadastro()">
-    Criar conta
-  </ion-button>
+  </div>
 
 </ion-content>

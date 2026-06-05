@@ -1,0 +1,26 @@
+<ion-content class="ion-padding main-content ion-text-center">
+  
+  <div class="home-container">
+    
+    <!-- NOME DA BARBEARIA E LOGO -->
+    <div class="brand-section">
+      <h1 class="brand-title">BarberShop</h1>
+      <p class="brand-subtitle">Estilo, tradição e excelência no seu visual</p>
+    </div>
+
+    <!-- IMAGEM CENTRALIZADA -->
+    <div class="logo-section">
+      <img src="assets/icon/barbershop-logo.jpg" alt="BarberShop Logo" class="home-logo">
+    </div>
+
+    <!-- BOTÃO ENTRAR (Adicionado color="dark" para corrigir a cor) -->
+    <div class="action-section">
+      <ion-button expand="block" color="dark" (click)="irParaLogin()" class="btn-primary-home">
+        Entrar
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>
