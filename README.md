@@ -199,22 +199,32 @@ Marcio Vinicius da Silva
 
 ## Login
 
-<img width="300" src="www/assets/icon/Captura de tela 01.png">
+<img width="469" height="643" alt="image" src="https://github.com/user-attachments/assets/a183fc09-b8f1-487b-9125-f191742bc47f" />
+
 
 ## Cadastro
 
-<img width="300" src="www/assets/icon/Captura de tela 02.png">
+<img width="458" height="772" alt="image" src="https://github.com/user-attachments/assets/cd285b82-7e85-4e27-971f-e810d6eb4e84" />
+
 
 ## Agendamentos
 
-<img width="300" src="www/assets/icon/Captura de tela .png">
-<img width="300" src="www/assets/icon/Captura de tela 04.png">
-<img width="300" src="www/assets/icon/Captura de tela 05.png">
+<img width="472" height="516" alt="image" src="https://github.com/user-attachments/assets/12aab4e7-60ec-49d2-8c58-ce1c62370c0c" />
+
+<img width="480" height="546" alt="image" src="https://github.com/user-attachments/assets/a717d095-abf4-48ad-904d-a0edfc8f371d" />
+
+<img width="481" height="594" alt="image" src="https://github.com/user-attachments/assets/63d6aead-0a53-452c-8d37-43b940d03163" />
+
+
+
 
 ## Perfil
 
-<img width="300" src="www/assets/icon/Captura de tela 06.png">
-<img width="300" src="www/assets/icon/Captura de tela 07.png">
+<img width="472" height="783" alt="image" src="https://github.com/user-attachments/assets/f13634ed-04b3-46f4-9e43-94e3e388618f" />
+
+<img width="454" height="853" alt="image" src="https://github.com/user-attachments/assets/e2393df5-4f8c-4fc0-bba5-386d7f5cfd1c" />
+
+
 
 # Licença
 
